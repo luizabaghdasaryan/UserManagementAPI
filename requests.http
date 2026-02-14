@@ -1,0 +1,52 @@
+### Create user
+POST http://localhost:5022/users
+Content-Type: application/json
+
+{
+     "username": "A.Roberts",
+     "firstname": "Ann",
+     "lastname": "Roberts",
+     "age": 28,
+     "email": "ann.roberts@example.com",
+     "password": "Password123!"
+}
+
+### Login
+POST http://localhost:5022/login
+Content-Type: application/json
+
+{
+     "userName": "A.Roberts",
+     "password": "Password123!"
+}
+
+### Get all users
+GET http://localhost:5022/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBLlJvYmVydHMiLCJleHAiOjE3NzEwOTQwODUsImlzcyI6IlVzZXJNYW5hZ2VtZW50QVBJIiwiYXVkIjoiVXNlck1hbmFnZW1lbnRBUElDbGllbnQifQ.3KT_qLpk22bafEHWU0qURt-Elbl0brBw2RfkT1qoyw0
+
+### Get single user (id=1)
+GET http://localhost:5022/users/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBLlJvYmVydHMiLCJleHAiOjE3NzEwOTQwODUsImlzcyI6IlVzZXJNYW5hZ2VtZW50QVBJIiwiYXVkIjoiVXNlck1hbmFnZW1lbnRBUElDbGllbnQifQ.3KT_qLpk22bafEHWU0qURt-Elbl0brBw2RfkT1qoyw0
+
+### Update user (id=1)
+PUT http://localhost:5022/users/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBLlJvYmVydHMiLCJleHAiOjE3NzEwOTQwODUsImlzcyI6IlVzZXJNYW5hZ2VtZW50QVBJIiwiYXVkIjoiVXNlck1hbmFnZW1lbnRBUElDbGllbnQifQ.3KT_qLpk22bafEHWU0qURt-Elbl0brBw2RfkT1qoyw0
+
+{
+     "id": 12,
+     "username": "A.Robertsupdated",
+     "firstname": "Annupdated",
+     "lastname": "Robertsupdated",
+     "age": 32,
+     "email": "ann.roberts.updated@example.com",
+     "password": "NewPassword123!"
+}
+
+### Delete user (id=2)
+DELETE http://localhost:5022/users/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBLlJvYmVydHMiLCJleHAiOjE3NzEwOTQwODUsImlzcyI6IlVzZXJNYW5hZ2VtZW50QVBJIiwiYXVkIjoiVXNlck1hbmFnZW1lbnRBUElDbGllbnQifQ.3KT_qLpk22bafEHWU0qURt-Elbl0brBw2RfkT1qoyw0
+
+
+### Try to get deleted user (id=2)
+GET http://localhost:5022/users/2
